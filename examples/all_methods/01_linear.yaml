@@ -1,0 +1,17 @@
+# Linear Merge - 線性加權平均
+# 數學: θ_out = Σ w_i θ_i
+# 最簡單的合併方法，直接對權重進行加權平均
+
+models:
+  - model: model_A
+    parameters:
+      weight: 0.5
+  - model: model_B
+    parameters:
+      weight: 0.3
+  - model: model_C
+    parameters:
+      weight: 0.2
+
+merge_method: linear
+dtype: bfloat16

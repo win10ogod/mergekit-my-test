@@ -1,0 +1,22 @@
+base_model: E:\text-generation-webui-1.14\user_data\models\Qwen3-1.7B
+gate_mode: random
+dtype: bfloat16
+architecture: qwen3
+experts_per_token: 8
+experts:
+  - source_model: E:\text-generation-webui-1.14\user_data\models\Qwen3-1.7B
+  - source_model: E:\text-generation-webui-1.14\user_data\models\Qwen3-1.7B
+  - source_model: E:\text-generation-webui-1.14\user_data\models\Qwen3-1.7B
+  - source_model: E:\text-generation-webui-1.14\user_data\models\Qwen3-1.7B
+  - source_model: E:\text-generation-webui-1.14\user_data\models\Qwen3-1.7B
+  - source_model: E:\text-generation-webui-1.14\user_data\models\Qwen3-1.7B
+  - source_model: E:\text-generation-webui-1.14\user_data\models\Qwen3-1.7B
+  - source_model: E:\text-generation-webui-1.14\user_data\models\Qwen3-1.7B
+  - source_model: E:\text-generation-webui-1.14\user_data\models\Qwen3-1.7B
+  - source_model: E:\text-generation-webui-1.14\user_data\models\Qwen3-1.7B
+  - source_model: E:\text-generation-webui-1.14\user_data\models\Qwen3-1.7B
+  - source_model: E:\text-generation-webui-1.14\user_data\models\Qwen3-1.7B
+  - source_model: E:\text-generation-webui-1.14\user_data\models\Qwen3-1.7B
+  - source_model: E:\text-generation-webui-1.14\user_data\models\Qwen3-1.7B
+  - source_model: E:\text-generation-webui-1.14\user_data\models\Qwen3-1.7B
+  - source_model: E:\text-generation-webui-1.14\user_data\models\Qwen3-1.7B

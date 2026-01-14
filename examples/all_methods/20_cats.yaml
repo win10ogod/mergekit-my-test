@@ -1,0 +1,22 @@
+# CATS - Cyclic ArcTan Similarity
+# 數學:
+#   1. 角度變換: θ = arctan(x / τ)
+#   2. 圓周均值: θ* = atan2(Σ w_i sin θ_i, Σ w_i cos θ_i)
+#   3. 逆變換: x* = τ tan(θ*)
+# 特點: 有界影響函數，抵抗極端離群值
+
+models:
+  - model: model_A
+    parameters:
+      weight: 0.5
+  - model: model_B
+    parameters:
+      weight: 0.5
+
+merge_method: cats
+base_model: base_model
+parameters:
+  tau: 0.02               # arctan 尺度參數 (越小越陡峭)
+  normalize_weights: true
+  eps: 1e-6
+dtype: bfloat16

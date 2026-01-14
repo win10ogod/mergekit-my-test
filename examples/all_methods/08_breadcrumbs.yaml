@@ -1,0 +1,20 @@
+# Model Breadcrumbs - 模型麵包屑
+# 數學: 移除幅度離群值 (過大和過小)
+# 論文: https://arxiv.org/abs/2312.06795
+# 保留中等幅度的參數，移除極端值
+
+models:
+  - model: model_A
+    parameters:
+      weight: 1.0
+      density: 0.9    # 保留 90%
+      gamma: 0.01     # 離群值閾值
+  - model: model_B
+    parameters:
+      weight: 1.0
+      density: 0.9
+      gamma: 0.01
+
+merge_method: breadcrumbs
+base_model: base_model
+dtype: bfloat16

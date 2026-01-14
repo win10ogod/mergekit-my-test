@@ -1,0 +1,42 @@
+# WARP: Wavelet Adaptive Residual Pooling
+# ========================================
+# ORIGINAL ALGORITHM - First wavelet-based multi-resolution model merging
+#
+# Mathematical Foundation:
+#   Wavelet transforms decompose signals into multi-resolution components:
+#     - Approximation (low-freq): Global trends / structure
+#     - Details (high-freq): Local variations / noise
+#
+# Key Insight:
+#   Different frequency components need different merging strategies:
+#     - Low-frequency: Conservative averaging (preserve structure)
+#     - High-frequency: Aggressive thresholding (remove noise)
+#
+# Core Formula:
+#   Δ_WARP = 𝒲⁻¹[Â_J, D̂_J, ..., D̂_1]
+#   where:
+#     Â_J = Σᵢ wᵢ A_J^{(i)}                  (linear merge)
+#     D̂_j = 𝒮_{τⱼ}(Σᵢ wᵢ D_j^{(i)})         (thresholded merge)
+#
+# Adaptive Threshold:
+#   τⱼ = λ · decay^{J-j} · MAD_j / 0.6745
+#
+# Best for: Denoising merges, preserving important structure
+
+models:
+  - model: model_A
+    parameters:
+      weight: 0.5
+  - model: model_B
+    parameters:
+      weight: 0.5
+
+merge_method: warp
+base_model: base_model
+parameters:
+  levels: 4           # Wavelet decomposition levels
+  lambda_: 1.0        # Base threshold multiplier
+  threshold_mode: adaptive  # "adaptive", "fixed", or "none"
+  scale_decay: 0.5    # Threshold decay per level
+  eps: 1e-8
+dtype: bfloat16

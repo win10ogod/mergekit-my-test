@@ -1,0 +1,22 @@
+slices:
+  - sources:
+      - model: shb777/Llama-3.3-8B-Instruct-128K
+        layer_range: [0, 8]
+
+  - sources:
+      - model: shb777/Llama-3.3-8B-Instruct-128K
+        layer_range: [8, 16]
+
+  - sources:
+      - model: shb777/Llama-3.3-8B-Instruct-128K
+        layer_range: [16, 24]
+
+  - sources:
+      - model: shb777/Llama-3.3-8B-Instruct-128K
+        layer_range: [24, 32]
+merge_method: passthrough
+dtype: bfloat16
+tokenizer:
+  source: shb777/Llama-3.3-8B-Instruct-128K
+base_model: shb777/Llama-3.3-8B-Instruct-128K
+

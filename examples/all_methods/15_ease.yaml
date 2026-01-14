@@ -1,0 +1,24 @@
+# EASE - Energy-Agreement Shrinkage Estimator
+# 數學: δ_b = μ_b * (S_b / A_b)^(η/2)
+# 其中:
+#   A_b = ||μ_b||² (平均向量能量)
+#   B_b = Σ w_i² ||Δ_i,b||² (加權能量)
+#   S_b = max((A_b - B_b)/(1-c), 0) (共享能量估計)
+# 特點: 基於能量一致性的解析收縮
+
+models:
+  - model: model_A
+    parameters:
+      weight: 0.5
+  - model: model_B
+    parameters:
+      weight: 0.5
+
+merge_method: ease
+base_model: base_model
+parameters:
+  block_size: 256    # 區塊大小
+  eta: 1.0           # 收縮指數 (0=無收縮, 1=完全收縮)
+  max_scale: 1.0     # 最大縮放因子 (防止放大)
+  eps: 1e-8
+dtype: bfloat16

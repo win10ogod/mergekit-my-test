@@ -1,0 +1,31 @@
+# SVD-CSG - Consensus Spectral Gating
+# 數學: 在任務向量的低維譜空間中進行共識門控
+# 步驟:
+#   1. 計算 delta 的 Gram 矩陣
+#   2. 特徵分解得到譜座標
+#   3. 計算共識門控 g = u * s
+#   4. 應用門控並映射回原空間
+# 特點: 無數據、無梯度的譜方法
+
+models:
+  - model: model_A
+    parameters:
+      weight: 0.5
+  - model: model_B
+    parameters:
+      weight: 0.3
+  - model: model_C
+    parameters:
+      weight: 0.2
+
+merge_method: svd_csg
+base_model: base_model
+parameters:
+  normalize_weights: true
+  lambda: 1.0              # delta 整體縮放
+  alpha: 0.5               # 奇異值強調指數
+  beta: 2.0                # 共識門控指數
+  rho: 1.0                 # 範數匹配指數
+  eps: 1e-8                # 數值穩定性
+  min_singular_value: 1e-6 # 最小奇異值閾值
+dtype: bfloat16

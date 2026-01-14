@@ -1,0 +1,17 @@
+# Model Stock - 模型庫存
+# 數學: t = N*cos(θ) / (1 + (N-1)*cos(θ))
+#       θ_out = t * θ_avg + (1-t) * θ_base
+# 論文: https://arxiv.org/abs/2403.19522
+# 基於模型間角度自適應計算混合比例
+# 需要至少 3 個模型 (1 base + 2 others)
+
+models:
+  - model: model_A
+  - model: model_B
+  - model: model_C
+
+merge_method: model_stock
+base_model: model_A
+parameters:
+  filter_wise: false  # 是否按濾波器維度計算
+dtype: bfloat16

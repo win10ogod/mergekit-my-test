@@ -1,0 +1,22 @@
+# Multi-SLERP - 多模型球面插值
+# 數學: 切空間投影 → 加權插值 → 指數映射
+# 參考: https://goddard.blog/posts/multislerp-wow-what-a-cool-idea
+# 將 SLERP 推廣到多個模型，在超球面上進行重心插值
+
+models:
+  - model: model_A
+    parameters:
+      weight: 0.4
+  - model: model_B
+    parameters:
+      weight: 0.3
+  - model: model_C
+    parameters:
+      weight: 0.3
+
+merge_method: multislerp
+base_model: model_A  # 可選，定義超球面原點
+parameters:
+  normalize_weights: true
+  eps: 1e-8
+dtype: bfloat16

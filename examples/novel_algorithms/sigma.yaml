@@ -1,0 +1,54 @@
+# SIGMA: Stein-Inspired Geometric Median Aggregation
+# ===================================================
+# ORIGINAL ALGORITHM - Unified robustness + efficiency framework
+#
+# Mathematical Foundation:
+#   Combines two classical statistical results:
+#
+#   1. Geometric Median (Weiszfeld, 1937):
+#      μ_G = argmin_μ Σᵢ wᵢ‖Δᵢ - μ‖₂
+#      - Breakdown point = 50% (maximally robust)
+#      - But not statistically efficient
+#
+#   2. James-Stein Shrinkage (1961):
+#      - MSE-optimal for n ≥ 3 dimensions
+#      - But not robust to outliers
+#
+# Key Insight: SIGMA gets the best of both worlds!
+#
+# Core Formula:
+#   μ̂_SIGMA = μ_G + γ·(Δ̄ - μ_G)
+#
+#   where shrinkage factor:
+#   γ = (1 - λ(n-2)σ²_G / (n‖Δ̄ - μ_G‖²))₊
+#
+# Adaptive Behavior:
+#   - When Δ̄ ≈ μ_G: γ → 0, use robust geometric median
+#   - When Δ̄ ≠ μ_G: γ → 1, use efficient mean
+#
+# Best for: Merging when outlier models may exist
+
+models:
+  - model: model_A
+    parameters:
+      weight: 0.4
+  - model: model_B
+    parameters:
+      weight: 0.3
+  - model: model_C
+    parameters:
+      weight: 0.2
+  - model: model_D  # Potential outlier
+    parameters:
+      weight: 0.1
+
+merge_method: sigma
+base_model: base_model
+parameters:
+  lambda_: 1.0          # Shrinkage strength
+  block_size: 256       # Block size for blockwise mode
+  weiszfeld_iters: 20   # Weiszfeld algorithm iterations
+  weiszfeld_tol: 1e-5   # Weiszfeld convergence tolerance
+  mode: blockwise       # "blockwise" or "global"
+  eps: 1e-8
+dtype: bfloat16

@@ -1,0 +1,25 @@
+
+models:
+  - model: E:\text-generation-webui-1.14\user_data\models\GLM-Z1-Rumination-32B-0414
+    parameters:
+      weight: 0.25
+  - model: F:\OUT\Spatha_GLM_32B_V.2-32k-MAUI
+    parameters:
+      weight: 0.25
+  - model: E:\text-generation-webui-1.14\user_data\models\GLM-4-32B-0414
+    parameters:
+      weight: 0.25
+  - model: F:\OUT\GLM-Z1-32B-0414-32k-MAUI
+    parameters:
+      weight: 0.25
+parameters:
+  p: 2.0
+  gamma0: 1.0
+  gamma1: 1.0
+  normalize_weights: true
+  density: 1.0
+  rescale_pruned: false
+merge_method: svd_csg
+base_model: E:\text-generation-webui-1.14\user_data\models\GLM-Z1-Rumination-32B-0414
+tokenizer:
+  source: "base"

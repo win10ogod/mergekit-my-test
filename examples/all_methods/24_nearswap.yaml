@@ -1,0 +1,17 @@
+# NearSwap - 差異敏感交換
+# 數學:
+#   weight = clamp(t / |a - b|, 0, 1)
+#   output = weight * b + (1 - weight) * a
+# 參考: https://huggingface.co/alchemonaut/QuartetAnemoi-70B-t0.0001
+# 特點: 差異小的參數傾向保留 base，差異大的傾向採用 other
+# 限制: 僅支援兩個模型
+
+models:
+  - model: model_A
+  - model: model_B
+
+merge_method: nearswap
+base_model: model_A
+parameters:
+  t: 0.0001  # 閾值參數 (越小越保守)
+dtype: bfloat16

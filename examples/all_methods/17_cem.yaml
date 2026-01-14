@@ -1,0 +1,24 @@
+# CEM - Cubic Energy Matching
+# 數學: 逐參數求解 f(y) = y - m1 + 2λy(y² - m2) = 0
+# 其中:
+#   m1 = Σ w_i Δ_i (一階矩)
+#   m2 = Σ w_i Δ_i² (二階矩)
+#   λ = λ0 / (m2 + ε) (自適應正則化)
+# 特點: 逐元素的三次能量匹配
+
+models:
+  - model: model_A
+    parameters:
+      weight: 0.5
+  - model: model_B
+    parameters:
+      weight: 0.5
+
+merge_method: cem
+base_model: base_model
+parameters:
+  lambda0: 0.25      # 正則化強度 (建議 0 < λ0 ≤ 0.49)
+  iters: 2           # 牛頓迭代次數
+  eps: 1e-8
+  shape_mode: 3      # 形狀對齊模式
+dtype: bfloat16

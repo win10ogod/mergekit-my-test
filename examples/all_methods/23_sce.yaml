@@ -1,0 +1,19 @@
+# SCE - Sign Consensus Ensemble
+# 數學:
+#   1. 計算任務向量方差加權
+#   2. 應用符號共識遮罩
+#   3. 按方差加權合併
+# 論文: https://arxiv.org/abs/2408.07990
+# 特點: 自適應權重，基於任務向量能量
+
+models:
+  - model: model_A
+  - model: model_B
+  - model: model_C
+
+merge_method: sce
+base_model: base_model
+parameters:
+  int8_mask: false   # 使用 int8 遮罩節省記憶體
+  select_topk: 1.0   # 選擇前 k% 高方差參數 (1.0 = 全部)
+dtype: bfloat16

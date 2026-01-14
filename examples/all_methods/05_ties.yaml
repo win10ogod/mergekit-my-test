@@ -1,0 +1,23 @@
+# TIES - TIES Merging
+# 數學: 修剪 + 符號共識 + 合併
+# 論文: https://arxiv.org/abs/2306.01708
+# 1. 按幅度修剪任務向量 (density)
+# 2. 解決符號衝突 (符號共識)
+# 3. 合併剩餘值
+
+models:
+  - model: model_A
+    parameters:
+      weight: 1.0
+      density: 0.5  # 保留前 50% 幅度最大的參數
+  - model: model_B
+    parameters:
+      weight: 1.0
+      density: 0.5
+
+merge_method: ties
+base_model: base_model
+parameters:
+  normalize: true     # 正規化權重
+  int8_mask: false    # 使用 int8 遮罩節省記憶體
+dtype: bfloat16

@@ -1,0 +1,24 @@
+# BCEM - Blockwise Cubic Energy Matching
+# 數學: 區塊化的 CEM，求解 f(s) = s - 1 + 2λs(s²a_b - e_b) = 0
+# 其中:
+#   a_b = ||m_b||² (區塊平均向量能量)
+#   e_b = Σ w_i ||Δ_i,b||² (區塊加權能量)
+# 特點: 區塊方向保持，僅縮放幅度
+
+models:
+  - model: model_A
+    parameters:
+      weight: 0.5
+  - model: model_B
+    parameters:
+      weight: 0.5
+
+merge_method: bcem
+base_model: base_model
+parameters:
+  lambda0: 0.25      # 正則化強度
+  iters: 2           # 牛頓迭代次數
+  block_size: 256    # 區塊大小
+  eps: 1e-8
+  shape_mode: 3
+dtype: bfloat16

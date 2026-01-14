@@ -1,0 +1,41 @@
+# DARE-TROP: Tropical Algebra Based Model Merging
+# ================================================
+# ORIGINAL ALGORITHM - First application of tropical geometry to LLM merging
+#
+# Mathematical Foundation:
+#   Tropical algebra uses max-plus operations:
+#     - Tropical addition: a ⊕ b = max(a, b)
+#     - Tropical multiplication: a ⊙ b = a + b
+#
+#   Key property: Idempotency (a ⊕ a = a) provides natural robustness
+#
+# Core Formula (soft-tropical):
+#   Δ_TROP = sign(Δ̄) · exp((1/β) log Σᵢ exp(β(log wᵢ + log|Δᵢ|)))
+#
+# Dual-Scale Extension:
+#   𝒯_{α,β} smoothly interpolates between:
+#     - Standard weighted average (α,β → 0)
+#     - Winner-take-all selection (α,β → ∞)
+#
+# Best for: Robust merging when models have conflicting values
+
+models:
+  - model: model_A
+    parameters:
+      weight: 0.5
+  - model: model_B
+    parameters:
+      weight: 0.3
+  - model: model_C
+    parameters:
+      weight: 0.2
+
+merge_method: dare_trop
+base_model: base_model
+parameters:
+  alpha: 2.0          # Weight sharpness (higher = favor high-weight models)
+  beta: 2.0           # Value sharpness (higher = favor large magnitudes)
+  mode: dual_scale    # "dual_scale", "soft_tropical", or "hard_tropical"
+  density: 1.0        # Optional DARE-style dropout (1.0 = no dropout)
+  eps: 1e-10
+dtype: bfloat16

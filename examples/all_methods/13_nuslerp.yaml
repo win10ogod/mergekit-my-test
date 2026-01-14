@@ -1,0 +1,16 @@
+# NuSLERP - 改進的多模型球面插值
+# 數學: 改進的球面線性插值
+# 對 Multi-SLERP 的數值穩定性改進
+
+models:
+  - model: model_A
+    parameters:
+      weight: 0.5
+  - model: model_B
+    parameters:
+      weight: 0.5
+
+merge_method: nuslerp
+parameters:
+  normalize_weights: true
+dtype: bfloat16

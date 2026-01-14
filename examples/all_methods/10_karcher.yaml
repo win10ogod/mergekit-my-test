@@ -1,0 +1,15 @@
+# Karcher Mean - 黎曼均值
+# 數學: μ = argmin_x Σ α_i d²(x, θ_i)
+# 參考: https://en.wikipedia.org/wiki/Karcher_mean
+# 在黎曼流形上計算測地均值，幾何上最合理的平均
+
+models:
+  - model: model_A
+  - model: model_B
+  - model: model_C
+
+merge_method: karcher
+parameters:
+  max_iter: 10   # 最大迭代次數
+  tol: 1e-5      # 收斂容差
+dtype: bfloat16

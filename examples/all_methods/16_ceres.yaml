@@ -1,0 +1,22 @@
+# CERES - Cubic Energy-Regularized Ensemble Shrinkage
+# 數學: 最小化 J(α) = A_b(α-1)² + λ(α²A_b - S_b)²
+# 優化條件導出三次方程: 2λA_b α³ + (1-2λS_b)α - 1 = 0
+# 特點: 顯式抑制跨模型干擾，架構保持
+
+models:
+  - model: model_A
+    parameters:
+      weight: 0.5
+  - model: model_B
+    parameters:
+      weight: 0.5
+
+merge_method: ceres
+base_model: base_model
+parameters:
+  block_size: 256    # 區塊大小
+  lam: 0.25          # 正則化強度 λ
+  newton_steps: 6    # 牛頓迭代次數
+  max_scale: 1.0     # 最大縮放因子
+  eps: 1e-8
+dtype: bfloat16

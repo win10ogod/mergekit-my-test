@@ -1,0 +1,10 @@
+models:
+  - model: E:\text-generation-webui-1.14\user_data\models\Magistral-Small-2509
+  - model: E:\text-generation-webui-1.14\user_data\models\Mistral-Small-3.2-24B-Instruct-2506
+
+merge_method: karcher
+parameters:
+  max_iter: 10000
+normalize: true
+int8_mask: true
+dtype: bfloat16

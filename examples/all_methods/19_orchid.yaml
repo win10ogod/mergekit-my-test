@@ -1,0 +1,26 @@
+# ORCHID - Orthogonally-Rotated Cosh-Influence with Harmonic energy matching
+# 數學:
+#   1. Hadamard 變換: y_i = H(s ⊙ x_i) / √B
+#   2. 優化 log-cosh: min Σ w_i (1/β) log cosh(β(y - y_i))
+#   3. 牛頓迭代: y ← y - g/(h+ε)
+#   4. 能量匹配 + 逆變換
+# 特點: 穩健聚合，抵抗異常值
+
+models:
+  - model: model_A
+    parameters:
+      weight: 0.5
+  - model: model_B
+    parameters:
+      weight: 0.5
+
+merge_method: orchid
+base_model: base_model
+parameters:
+  block_size: 256    # 區塊大小 (必須為 2 的冪)
+  beta: 1.5          # log-cosh 尺度參數
+  iters: 2           # 牛頓迭代次數
+  energy_match: true # 是否進行能量匹配
+  eps: 1e-6
+  seed: 0            # Rademacher 隨機種子
+dtype: bfloat16

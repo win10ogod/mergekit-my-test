@@ -1,0 +1,25 @@
+# GIBBS-TILT - Gibbs-Tilted Residual Reweighting
+# 數學:
+#   1. 基準 delta: μ_b = Σ w_i x_{i,b}
+#   2. 殘差能量: r_{i,b} = ||x_{i,b} - μ_b||² / ||μ_b||²
+#   3. Gibbs 權重: a_{i,b} ∝ (w_i + ε) * exp(-κ * r_{i,b})
+#   4. 合併: x_b = Σ a_{i,b} x_{i,b}
+# 特點: 區塊級自適應重加權，κ 控制選擇銳度
+
+models:
+  - model: model_A
+    parameters:
+      weight: 0.5
+  - model: model_B
+    parameters:
+      weight: 0.5
+
+merge_method: gibbs_tilt
+base_model: base_model
+parameters:
+  block_size: 1024         # 區塊大小
+  kappa: 2.0               # 選擇銳度 (0=均值, 大=贏者全拿)
+  normalize_weights: true
+  clamp_nonneg: true       # 將負權重截斷為 0
+  eps: 1e-6
+dtype: bfloat16

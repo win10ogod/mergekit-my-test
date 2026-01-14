@@ -1,0 +1,17 @@
+# Passthrough - 層直通
+# 用於 Frankenmerging（層堆疊/拼接）
+# 從不同模型取出不同層範圍進行拼接
+
+slices:
+  - sources:
+      - model: model_A
+        layer_range: [0, 16]
+  - sources:
+      - model: model_B
+        layer_range: [8, 24]
+  - sources:
+      - model: model_A
+        layer_range: [16, 32]
+
+merge_method: passthrough
+dtype: bfloat16

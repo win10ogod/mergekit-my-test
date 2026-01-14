@@ -1,0 +1,25 @@
+# HOUSE - Householder-Reflected Robust Barycenter
+# 數學:
+#   1. 建立 Householder 向量: u_b = v + sign(v_0) * e_1
+#   2. 反射變換: H = I - 2uu^T / (u^Tu)
+#   3. 在反射空間中計算 log-cosh 重心
+#   4. 逆反射 (H = H^{-1})
+# 特點: 確定性正交混合，無需 SVD
+
+models:
+  - model: model_A
+    parameters:
+      weight: 0.5
+  - model: model_B
+    parameters:
+      weight: 0.5
+
+merge_method: house
+base_model: base_model
+parameters:
+  block_size: 256    # 區塊大小 (≥2)
+  beta: 1.5          # log-cosh 尺度
+  iters: 2           # 牛頓迭代次數
+  energy_match: true # 能量匹配
+  eps: 1e-6
+dtype: bfloat16
